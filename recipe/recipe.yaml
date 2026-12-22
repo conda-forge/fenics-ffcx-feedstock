@@ -7,7 +7,6 @@ context:
   version: "0.12.0"
   major_minor: "${{ (version | split('.'))[:2] | join('.') }}"
   ufl_version: "2026.3"
-  python_min: "3.11"
 
 recipe:
   name: ${{ name|lower }}
@@ -30,7 +29,6 @@ outputs:
         env: 
           # workaround https://github.com/prefix-dev/rattler-build/issues/2475
           ProgramFiles: ${{ env.get("ProgramFiles", default="") }}
-          ProgramFiles(x86): ${{ env.get("ProgramFiles(x86)", default="") }}
     requirements:
       build:
         - cmake
