@@ -4,10 +4,9 @@ schema_version: 1
 
 context:
   name: fenics-ffcx-ufcx
-  version: "0.11.0"
+  version: "0.12.0"
   major_minor: "${{ (version | split('.'))[:2] | join('.') }}"
-  ufl_version: "2026.1"
-  python_min: "3.11"
+  ufl_version: "2026.3"
 
 recipe:
   name: ${{ name|lower }}
@@ -15,7 +14,7 @@ recipe:
 
 source:
   url: https://github.com/fenics/ffcx/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 7df1c086c0398b72343a5f047c7e6aa17ea05f1ba123e3e0ca858d6a133b13bd
+  sha256: 8569615a8c835564f0ffd40b36cbf688cdeb09f06f55bea83a2adb5f6ee2a170
 
 build:
   number: 0
@@ -30,7 +29,6 @@ outputs:
         env: 
           # workaround https://github.com/prefix-dev/rattler-build/issues/2475
           ProgramFiles: ${{ env.get("ProgramFiles", default="") }}
-          ProgramFiles(x86): ${{ env.get("ProgramFiles(x86)", default="") }}
     requirements:
       build:
         - cmake
@@ -79,7 +77,7 @@ outputs:
       host:
         - python ${{ python_min }}.*
         - pip
-        - setuptools >=62
+        - setuptools >=77.0.3
         - wheel
       run:
         - python >=${{ python_min }}
@@ -105,7 +103,7 @@ outputs:
             - numba
             - pytest
             - sympy
-            - pygraphviz
+            - pygraphviz >=2.0.0
             - ${{ compiler("c") }}
         script:
           - python -m pytest -v -k "not bilinear" test
